@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: brightspeak-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: brightspeak
+      POSTGRES_PASSWORD: brightspeak
+      POSTGRES_DB: brightspeak
+    ports:
+      - "55432:5432"
+    volumes:
+      - brightspeak-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U brightspeak -d brightspeak"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  brightspeak-postgres-data:

@@ -1,0 +1,1 @@
+CREATE INDEX "registrations_status_idx" ON "registrations" USING btree ("status");
